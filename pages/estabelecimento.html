@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Informações públicas e localização de estabelecimentos em Curitiba.">
+  <title>Estabelecimento — VivaLocal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="../js/place-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#place-main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="VivaLocal, início">
+      <span class="brand-mark"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+      <span>viva<span class="brand-accent">local</span></span>
+    </a>
+    <nav class="primary-nav attraction-nav" aria-label="Navegação principal">
+      <a href="../index.html#inicio">Início</a>
+      <a href="../index.html#explorar">Explorar</a>
+      <a href="../index.html#favoritos">Favoritos</a>
+      <a href="../index.html#roteiro">Meu roteiro</a>
+    </nav>
+    <a class="header-plan-link" href="../index.html#explorar"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Voltar ao guia</span></a>
+  </header>
+  <main id="place-main" class="attraction-main section-wrap">
+    <a class="attraction-back text-link" href="../index.html#explorar"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar aos lugares</a>
+    <div id="place-loading" class="status-message"><span class="loader" aria-hidden="true"></span><span>Carregando informações públicas...</span></div>
+    <div id="place-error" class="empty-state" role="alert" hidden><span class="empty-icon"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i></span><h1>Local não disponível</h1><p>Volte ao guia e abra o estabelecimento a partir dos resultados recentes.</p><a class="button button-primary" href="../index.html#explorar">Explorar lugares</a></div>
+    <article id="place-content" class="attraction-content" hidden>
+      <div class="attraction-heading">
+        <div><span id="place-category" class="eyebrow"></span><h1 id="place-name"></h1><p id="place-city" class="section-intro"></p></div>
+        <div id="place-rating" class="attraction-rating"></div>
+      </div>
+      <figure class="attraction-hero">
+        <img id="place-image" alt="" fetchpriority="high" hidden>
+        <div id="place-image-empty" class="place-image-placeholder" hidden><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Fotografia não disponível</span></div>
+        <figcaption id="place-image-source"></figcaption>
+      </figure>
+      <div class="attraction-layout">
+        <section class="attraction-copy" aria-labelledby="place-about-title">
+          <span class="eyebrow">INFORMAÇÕES DO CADASTRO PÚBLICO</span>
+          <h2 id="place-about-title">Sobre o local</h2>
+          <p id="place-description"></p>
+          <div class="attraction-facts">
+            <div class="detail-fact"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Endereço</strong><span id="place-address"></span></span></div>
+            <div class="detail-fact"><i class="fa-solid fa-city" aria-hidden="true"></i><span><strong>Cidade e estado</strong><span id="place-location"></span></span></div>
+            <div class="detail-fact"><i class="fa-regular fa-clock" aria-hidden="true"></i><span><strong>Horário cadastrado</strong><span id="place-hours"></span></span></div>
+            <div class="detail-fact"><i class="fa-solid fa-phone" aria-hidden="true"></i><span><strong>Contato</strong><span id="place-phone"></span></span></div>
+            <div class="detail-fact"><i class="fa-solid fa-tag" aria-hidden="true"></i><span><strong>Preço e avaliação</strong><span id="place-price-rating"></span></span></div>
+            <div class="detail-fact"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span><strong>Consulta da fonte</strong><span id="place-checked"></span></span></div>
+          </div>
+          <div class="attraction-actions">
+            <button id="place-favorite" class="button button-outline" type="button"></button>
+            <button id="place-itinerary" class="button button-primary" type="button"></button>
+          </div>
+          <div id="place-links" class="place-external-links"></div>
+          <p id="place-source" class="tourism-attribution"></p>
+        </section>
+        <aside class="attraction-map-panel" aria-labelledby="place-map-title">
+          <span class="eyebrow">COMO CHEGAR</span>
+          <h2 id="place-map-title">Localização</h2>
+          <div id="place-map" class="attraction-map" role="application"></div>
+          <a id="place-osm-link" class="text-link attraction-map-link" target="_blank" rel="noopener noreferrer">Abrir no OpenStreetMap <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <p class="map-data-attribution">Mapa © OpenStreetMap contributors</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>viva<span class="brand-accent">local</span></span></a>
+    <p>Boas histórias começam por perto.</p>
+    <span class="footer-note">Dados públicos podem estar incompletos ou desatualizados.</span>
+    <a class="back-top" href="../index.html#inicio">Voltar ao guia <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

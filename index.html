@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Descubra lugares especiais, planeje passeios e monte seu roteiro em Curitiba.">
+  <title>VivaLocal — descubra Curitiba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="VivaLocal, início">
+      <span class="brand-mark"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+      <span>viva<span class="brand-accent">local</span></span>
+    </a>
+    <button class="mobile-menu-toggle icon-button" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <a href="#inicio" data-nav="inicio" class="active">Início</a>
+      <a href="#explorar" data-category="Pontos turísticos">Destinos</a>
+      <a href="#explorar" data-category="Restaurantes">Restaurantes</a>
+      <a href="#explorar" data-category="Bares">Bares</a>
+      <a href="#explorar" data-category="Baladas e casas noturnas">Vida noturna</a>
+      <a href="#explorar" data-category="Hospedagens">Hospedagens</a>
+      <a href="#explorar" data-category="Eventos">Agenda</a>
+      <a href="#favoritos" data-nav="favoritos">Favoritos <span class="nav-count" id="favorite-count">0</span></a>
+    </nav>
+    <a class="header-plan-link" href="#roteiro"><i class="fa-regular fa-map" aria-hidden="true"></i><span>Meu roteiro</span></a>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="hero-image" role="img" aria-label="Vista aérea do Jardim Botânico de Curitiba"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="eyebrow hero-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> SEU PRÓXIMO CAPÍTULO COMEÇA AQUI</span>
+        <h1>Curitiba tem mais<br>para <em>descobrir.</em></h1>
+        <p>Encontre lugares que combinam com você e transforme um dia comum em uma boa história.</p>
+        <form class="hero-search search-form" role="search">
+          <label class="search-icon" for="hero-search-input"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></label>
+          <input id="hero-search-input" type="search" placeholder="O que você quer conhecer?" autocomplete="off" aria-autocomplete="list" aria-controls="hero-suggestions">
+          <button type="submit" class="button button-primary">Explorar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <div class="search-suggestions" id="hero-suggestions" role="listbox" aria-label="Sugestões de atrações" hidden></div>
+        </form>
+        <div class="hero-meta"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Curitiba, Paraná</span><span class="meta-dot"></span><span>Um guia feito para explorar no seu ritmo</span></div>
+      </div>
+      <div class="hero-stamp"><span>DESCUBRA<br>O SEU JEITO</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></div>
+    </section>
+
+    <section class="explore-section section-wrap" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">ESCOLHA SEU CAMINHO</span><h2 id="categories-title">O que vamos descobrir?</h2></div>
+        <a class="text-link" href="#explorar">Ver todos os lugares <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="category-grid">
+        <a class="category-card category-green" href="#explorar" data-category="Pontos turísticos"><span class="category-icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span><span class="category-label">Pontos turísticos</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="category-card category-orange" href="#explorar" data-category="Restaurantes"><span class="category-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><span class="category-label">Restaurantes</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="category-card category-blue" href="#explorar" data-category="Hospedagens"><span class="category-icon"><i class="fa-solid fa-bed" aria-hidden="true"></i></span><span class="category-label">Hospedagens</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="category-card category-pink" href="#explorar" data-category="Bares"><span class="category-icon"><i class="fa-solid fa-martini-glass" aria-hidden="true"></i></span><span class="category-label">Bares e pubs</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="category-card category-lilac" href="#explorar" data-category="Baladas e casas noturnas"><span class="category-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></span><span class="category-label">Baladas e casas noturnas</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="category-card category-pink" href="#explorar" data-category="Eventos"><span class="category-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span><span class="category-label">Agenda de eventos</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="category-card category-yellow" href="#explorar" data-category="Lazer e entretenimento"><span class="category-icon"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i></span><span class="category-label">Lazer &amp; cultura</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="category-card category-lilac" href="#explorar" data-category="Natureza e aventura"><span class="category-icon"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></span><span class="category-label">Natureza &amp; aventura</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+      </div>
+    </section>
+
+    <section class="places-section section-wrap" id="explorar" aria-labelledby="places-title">
+      <div class="section-heading places-heading">
+        <div><span class="eyebrow">LUGARES COM ALGO A MAIS</span><h2 id="places-title">Favoritos de Curitiba<span class="heading-period">.</span></h2><p class="section-intro">Uma seleção para começar a explorar — ou olhar a cidade de outro jeito.</p></div>
+        <span class="results-count" id="results-count" aria-live="polite"></span>
+      </div>
+      <div class="filters-panel">
+        <form class="filter-search-form search-form" role="search">
+          <label class="filter-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Buscar lugares</span><input id="search-input" type="search" placeholder="Buscar cidade, país ou lugar" autocomplete="off" aria-autocomplete="list" aria-controls="places-suggestions"></label>
+          <button class="filter-search-submit" type="submit" aria-label="Pesquisar destinos"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <div class="search-suggestions" id="places-suggestions" role="listbox" aria-label="Sugestões de atrações" hidden></div>
+        </form>
+        <label class="filter-control"><span class="sr-only">Categoria</span><select id="category-filter"><option value="">Todas as categorias</option></select></label>
+        <label class="filter-control"><span class="sr-only">Bairro</span><select id="district-filter"><option value="">Todos os bairros</option></select></label>
+        <label class="filter-control"><span class="sr-only">Estilo musical</span><select id="music-filter"><option value="">Todos os estilos</option><option value="música ao vivo">Música ao vivo</option><option value="rock">Rock</option><option value="eletrônica">Eletrônica</option><option value="jazz">Jazz</option><option value="sertanejo">Sertanejo</option></select></label>
+        <label class="filter-control"><span class="sr-only">Faixa de preço</span><select id="price-filter"><option value="">Qualquer preço</option><option value="1">Até R$ 50</option><option value="2">R$ 51 a R$ 150</option><option value="3">Acima de R$ 150</option></select></label>
+        <label class="filter-control"><span class="sr-only">Avaliação mínima</span><select id="rating-filter"><option value="">Qualquer avaliação</option><option value="4.5">4,5 ou mais</option><option value="4">4,0 ou mais</option><option value="3.5">3,5 ou mais</option></select></label>
+        <label class="filter-control sort-control"><span class="sr-only">Ordenar resultados</span><select id="sort-filter"><option value="featured">Em destaque</option><option value="rating">Maior avaliação</option><option value="price">Menor preço</option><option value="name">Ordem alfabética</option></select></label>
+        <button id="clear-filters" class="clear-filters" type="button">Limpar <i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="nearby-controls">
+        <label class="nearby-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="sr-only">Pesquisar perto de um endereço ou bairro</span><input id="nearby-location-input" type="search" placeholder="Bairro ou endereço em Curitiba" autocomplete="street-address"></label>
+        <button id="nearby-search" class="button button-outline" type="button"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Perto de mim</button>
+        <button id="nearby-manual" class="button button-outline" type="button">Buscar neste local</button>
+      </div>
+      <div id="loading-state" class="status-message"><span class="loader" aria-hidden="true"></span><span>Preparando boas descobertas...</span></div>
+      <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+      <div id="places-grid" class="places-grid" aria-live="polite"></div>
+      <div id="empty-results" class="empty-state" hidden><span class="empty-icon"><i class="fa-solid fa-binoculars" aria-hidden="true"></i></span><h3>Nenhum lugar encontrado</h3><p>Confira a busca mundial acima ou ajuste os filtros para ver outras opções.</p><button class="button button-outline" id="empty-clear" type="button">Limpar filtros</button></div>
+      <section id="geo-results-section" class="geo-results-section" aria-labelledby="geo-results-title" hidden>
+        <div class="geo-results-heading"><h3 id="geo-results-title">Resultados da busca mundial</h3><span id="geo-results-count"></span></div>
+        <div id="geo-results-grid" class="places-grid geo-results-grid" aria-live="polite"></div>
+        <p class="geo-attribution">Dados geográficos por <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> via Nominatim.</p>
+      </section>
+      <section id="nearby-results-section" class="nearby-results-section" aria-labelledby="nearby-results-title" hidden>
+        <div class="geo-results-heading"><h3 id="nearby-results-title">Lugares por perto</h3><span id="nearby-results-count"></span></div>
+        <div id="nearby-map" class="nearby-map" role="application" aria-label="Mapa dos estabelecimentos próximos"></div>
+        <div id="nearby-results-grid" class="places-grid geo-results-grid" aria-live="polite"></div>
+        <p class="geo-attribution">Distâncias aproximadas em linha reta. Dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>; cobertura e informações dependem dos cadastros da comunidade.</p>
+      </section>
+    </section>
+
+    <section class="editorial-section" aria-label="Inspiração local">
+      <div class="editorial-image"></div>
+      <div class="editorial-copy"><span class="eyebrow">MENOS PLANO, MAIS PASSEIO</span><h2>A cidade fica melhor quando a gente se permite <em>explorar.</em></h2><p>Salve os lugares que chamaram sua atenção, junte tudo em um roteiro e aproveite Curitiba do seu jeito.</p><a class="button button-light" href="#roteiro">Montar meu roteiro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      <span class="editorial-number">01 / 03</span>
+    </section>
+
+    <section class="secondary-section section-wrap" id="favoritos" aria-labelledby="favorites-title">
+      <div class="section-heading"><div><span class="eyebrow">GUARDADOS COM CARINHO</span><h2 id="favorites-title">Seus favoritos<span class="heading-period">.</span></h2><p class="section-intro">Os lugares que você quer ter por perto.</p></div><span class="saved-count" id="favorites-subcount">0 lugares salvos</span></div>
+      <div class="places-grid compact-grid" id="favorites-grid"></div>
+      <div id="favorites-empty" class="inline-empty"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Seus favoritos aparecem aqui. Toque no coração de um lugar para guardá-lo.</span><a href="#explorar" class="text-link">Explorar lugares <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+    </section>
+
+    <section class="itinerary-section" id="roteiro" aria-labelledby="itinerary-title">
+      <div class="section-wrap itinerary-wrap">
+        <div class="section-heading"><div><span class="eyebrow">SEU DIA, DO SEU JEITO</span><h2 id="itinerary-title">Meu roteiro<span class="heading-period">.</span></h2><p class="section-intro">Monte uma sequência de lugares e deixe o passeio acontecer.</p></div><span class="saved-count" id="itinerary-count">0 paradas</span></div>
+        <div class="itinerary-layout">
+          <div class="itinerary-list" id="itinerary-list"></div>
+          <div class="itinerary-map-wrap"><div id="itinerary-map" class="itinerary-map" role="application" aria-label="Mapa com as paradas do seu roteiro"></div><div class="map-caption"><span><i class="fa-solid fa-route" aria-hidden="true"></i> Seu passeio em Curitiba</span><span id="map-stop-count">Adicione lugares ao roteiro</span></div></div>
+        </div>
+        <p id="itinerary-route-status" class="route-status" role="status" aria-live="polite"></p>
+        <div class="inline-empty itinerary-empty" id="itinerary-empty"><i class="fa-regular fa-map" aria-hidden="true"></i><span>Seu roteiro está começando. Adicione lugares e organize as paradas como preferir.</span><a href="#explorar" class="text-link">Encontrar lugares <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>viva<span class="brand-accent">local</span></span></a>
+    <p>Boas histórias começam por perto.</p>
+    <span class="footer-note">Guia turístico independente · Curitiba, PR</span>
+    <a class="back-top" href="#inicio">Voltar ao topo <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+  </footer>
+
+  <div class="demo-notice"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>As atrações têm fontes citadas. Restaurantes, bares, baladas e hospedagens são consultados no OpenStreetMap; cobertura e campos variam. Não exibimos avaliações, preços ou eventos sem fonte verificada. Confirme as condições diretamente com o estabelecimento.</span></div>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close icon-button" type="button" aria-label="Fechar detalhes"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <div id="detail-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
